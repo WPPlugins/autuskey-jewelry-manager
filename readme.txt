@@ -4,7 +4,7 @@ Tags: woocommerce, jewelry, gold, making-charges, purity
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires Plugins: woocommerce
 WC requires at least: 6.0
 WC tested up to: 9.0
@@ -122,6 +122,15 @@ Currently, jewelry information needs to be added individually to each product. B
    ![Screenshot of checkout page showing jewelry information.](assets/screenshot-6.png)
 
 == Changelog ==
+
+
+= 1.0.1 =
+* Release date: 2025-09-01
+* Changes in this release:
+   - Admin UI update: refreshed settings layout and clearer field descriptions for metal/purity configuration.
+   - Bug fixes regarding adding/updating of metal types and purity options (fixes save/update regressions and validation issues).
+   - Fixed certificate download handling for select PDF/image attachments.
+   - Tightened input sanitization and capability checks for uploaded certificate files.
 
 = 1.0.0 =
 * Initial release

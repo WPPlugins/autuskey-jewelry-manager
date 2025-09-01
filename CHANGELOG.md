@@ -49,3 +49,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Proper sanitization and validation
 - Secure file handling
 - Optimized database queries
+
+## [1.0.1] - 2025-09-01
+
+### Changed
+- Admin UI update: refreshed settings layout and clearer field descriptions for metal/purity configuration.
+
+### Fixed
+- Bug fixes regarding adding/updating of metal types and purity options (fixes save/update regressions and validation issues).
+- Fixed certificate download handling for select PDF/image attachments.
+- Tightened input sanitization and capability checks for certificate uploads.

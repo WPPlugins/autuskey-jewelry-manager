@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Autuskey Jewelry Manager
  * Description: A comprehensive jewelry management plugin for WooCommerce that allows you to manage jewelry products with features like making charges, purity settings, weight calculations, and stone settings.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Autuskey
  * Author URI: https://autuskey.com
  * Text Domain: autuskey-jewelry-manager
@@ -25,7 +25,7 @@ if ( ! in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins',
 }
 
 // Define plugin constants
-define( 'AUTUSKEY_JLM_VERSION', '1.0.0' );
+define( 'AUTUSKEY_JLM_VERSION', '1.0.1' );
 define( 'AUTUSKEY_JLM_PLUGIN_FILE', __FILE__ );
 define( 'AUTUSKEY_JLM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTUSKEY_JLM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
