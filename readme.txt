@@ -2,12 +2,12 @@
 Contributors: wpautuskey
 Tags: woocommerce, jewelry, gold, making-charges, purity
 Requires at least: 6.5
-Tested up to: 6.8
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires Plugins: woocommerce
 WC requires at least: 6.0
-WC tested up to: 9.0
+WC tested up to: 11.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,7 +87,7 @@ Yes, you can fully customize metal types and their purity options from the plugi
 
 = How are making charges calculated? =
 
-Making charges can be calculated as either a fixed amount or as a percentage of the base product price. You can set this individually for each product or use default values.
+Making charges can be calculated as either a fixed amount or as a percentage of the base product price. Choose "Use store default" on a product to apply the configured default charges, or select a custom fixed amount or percentage. A custom value of zero means no charge. Existing products retain their custom settings. Charges use the active product price, including sales, and variations inherit the parent product's charge settings.
 
 = Can customers download certificates? =
 
@@ -124,6 +124,23 @@ Currently, jewelry information needs to be added individually to each product. B
 == Changelog ==
 
 
+= 1.0.2 =
+* Release date: 2026-12-10
+* Changes in this release:
+   - Fixed order line totals being overwritten, preserving quantities, discounts, and tax calculations.
+   - Consolidated making-charge calculations and preserved active sale prices and WooCommerce tax display.
+   - Added explicit store-default making charges while preserving existing custom charges and zero values.
+   - Included parent making charges in variation prices and variation price cache keys.
+   - Fixed historical order and email details to use saved order metadata.
+   - Removed duplicate cart details and redundant pricing/display handlers.
+   - Fixed unsaved purity selections resetting when switching tabs.
+   - Added server-side validation for weights, charges, metal/purity combinations, and certificate attachments.
+   - Added a visible estimated price preview and grouped stone weight with stone details.
+   - Simplified settings dropdowns using native controls and aligned settings save permissions.
+   - Improved certificate filename escaping and product-tab accessibility.
+   - Fixed WooCommerce detection when WooCommerce is network-activated.
+   - Applied WordPress coding standards and added a reusable PHPCS configuration.
+
 = 1.0.1 =
 * Release date: 2025-09-01
 * Changes in this release:
@@ -147,6 +164,9 @@ Currently, jewelry information needs to be added individually to each product. B
 * Proper nonce verification and capability checks
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Fixes pricing and order totals, historical order details, and product validation. Existing custom charges remain unchanged; select "Use store default" explicitly to inherit default charges. Previously affected order totals are not changed automatically.
 
 = 1.0.0 =
 Initial release of the Autuskey Jewelry Manager plugin with comprehensive jewelry management features.

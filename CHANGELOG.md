@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-10
+
+### Fixed
+- Preserve order quantities, coupon discounts, and tax totals.
+- Respect sale prices and WooCommerce tax display when applying making charges.
+- Render historical jewelry details from saved order metadata.
+- Preserve unsaved purity selections and validate jewelry details and certificates on save.
+- Align settings save permissions with the WooCommerce management capability.
+
+### Changed
+- Share making-charge calculation across product, variation, and cart prices.
+- Add explicit store-default charges without changing existing custom charge settings.
+- Remove duplicate cart output, redundant pricing hooks, and custom settings dropdowns.
+- Show an estimated unit price in the product editor and group stone fields together.
+- Improve output escaping, tab accessibility, and WordPress coding-standard consistency.
+
 ## [1.0.0] - 2025-07-02
 
 ### Added
