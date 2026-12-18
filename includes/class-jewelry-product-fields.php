@@ -274,14 +274,35 @@ class Autuskey_JLM_Product_Fields {
 			return;
 		}
 
+		try {
+			$data = self::validate_details( wp_unslash( $_POST ) );
+		} catch ( InvalidArgumentException $exception ) {
+			WC_Admin_Meta_Boxes::add_error( $exception->getMessage() );
+			WC_Admin_Meta_Boxes::add_error( __( 'Jewelry details were not saved. Correct the fields and update the product again.', 'autuskey-jewelry-manager' ) );
+			return;
+		}
+		foreach ( $data as $field => $value ) {
+			update_post_meta( $post_id, $field, $value );
+		}
+		wc_delete_product_transients( $post_id );
+	}
+
+	/**
+	 * Validate complete jewelry details before any metadata is written.
+	 *
+	 * @param array $input Unslashed field values.
+	 * @return array Normalized metadata, including calculated net weight.
+	 * @throws InvalidArgumentException When jewelry details are invalid.
+	 */
+	public static function validate_details( $input ) {
 		$fields = array( '_jewelry_metal_type', '_jewelry_purity', '_jewelry_gross_weight', '_jewelry_stone_weight', '_jewelry_making_charge_type', '_jewelry_making_charge_value', '_jewelry_has_stone', '_jewelry_stone_type', '_jewelry_is_certified', '_jewelry_certificate' );
 		$data   = array();
 		$errors = array();
 		foreach ( $fields as $field ) {
-			if ( isset( $_POST[ $field ] ) && ! is_scalar( $_POST[ $field ] ) ) {
+			if ( isset( $input[ $field ] ) && ! is_scalar( $input[ $field ] ) ) {
 				$errors[] = __( 'Jewelry fields must contain single values.', 'autuskey-jewelry-manager' );
 			}
-			$data[ $field ] = isset( $_POST[ $field ] ) && is_scalar( $_POST[ $field ] ) ? sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) : '';
+			$data[ $field ] = isset( $input[ $field ] ) && is_scalar( $input[ $field ] ) ? sanitize_text_field( $input[ $field ] ) : '';
 		}
 		foreach ( array( '_jewelry_gross_weight', '_jewelry_stone_weight', '_jewelry_making_charge_value' ) as $field ) {
 			$value = $data[ $field ];
@@ -313,19 +334,12 @@ class Autuskey_JLM_Product_Fields {
 			$errors[] = __( 'Select an accessible image or PDF attachment for the certificate.', 'autuskey-jewelry-manager' );
 		}
 		if ( $errors ) {
-			foreach ( array_unique( $errors ) as $error ) {
-				WC_Admin_Meta_Boxes::add_error( $error );
-			}
-			WC_Admin_Meta_Boxes::add_error( __( 'Jewelry details were not saved. Correct the fields and update the product again.', 'autuskey-jewelry-manager' ) );
-			return;
+			throw new InvalidArgumentException( implode( ' ', array_unique( $errors ) ) );
 		}
 		$data['_jewelry_certificate'] = $certificate ? absint( $certificate ) : '';
 		$data['_jewelry_net_weight']  = $data['_jewelry_gross_weight'] - $data['_jewelry_stone_weight'];
 		$data['_is_jewelry_product']  = 'yes';
-		foreach ( $data as $field => $value ) {
-			update_post_meta( $post_id, $field, $value );
-		}
-		wc_delete_product_transients( $post_id );
+		return $data;
 	}
 
 	/**

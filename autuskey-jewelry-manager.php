@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Autuskey Jewelry Manager
  * Description: A comprehensive jewelry management plugin for WooCommerce that allows you to manage jewelry products with features like making charges, purity settings, weight calculations, and stone settings.
- * Version: 1.0.2
+ * Version: 1.1.0
  * Author: Autuskey
  * Author URI: https://autuskey.com
  * Text Domain: autuskey-jewelry-manager
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'AUTUSKEY_JLM_VERSION', '1.0.2' );
+define( 'AUTUSKEY_JLM_VERSION', '1.1.0' );
 define( 'AUTUSKEY_JLM_PLUGIN_FILE', __FILE__ );
 define( 'AUTUSKEY_JLM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTUSKEY_JLM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -83,6 +83,7 @@ final class Autuskey_Jewelry_Manager {
 	public function autuskey_jlm_includes() {
 		include_once AUTUSKEY_JLM_PLUGIN_DIR . 'includes/class-autuskey-jlm-pricing.php';
 		include_once AUTUSKEY_JLM_PLUGIN_DIR . 'includes/class-jewelry-product-fields.php';
+		include_once AUTUSKEY_JLM_PLUGIN_DIR . 'includes/class-autuskey-jlm-catalog.php';
 		include_once AUTUSKEY_JLM_PLUGIN_DIR . 'includes/class-jewelry-frontend-display.php';
 		include_once AUTUSKEY_JLM_PLUGIN_DIR . 'includes/class-jewelry-cart-checkout.php';
 		include_once AUTUSKEY_JLM_PLUGIN_DIR . 'includes/class-jewelry-admin-settings.php';
@@ -94,6 +95,7 @@ final class Autuskey_Jewelry_Manager {
 	public function autuskey_jlm_init_classes() {
 		new Autuskey_JLM_Pricing();
 		new Autuskey_JLM_Product_Fields();
+		new Autuskey_JLM_Catalog();
 		new Autuskey_JLM_Frontend_Display();
 		new Autuskey_JLM_Cart_Checkout();
 		new Autuskey_JLM_Admin_Settings();

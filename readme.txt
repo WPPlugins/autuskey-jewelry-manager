@@ -4,7 +4,7 @@ Tags: woocommerce, jewelry, gold, making-charges, purity
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 Requires Plugins: woocommerce
 WC requires at least: 6.0
 WC tested up to: 11.3.1
@@ -99,7 +99,17 @@ Yes, all frontend displays are fully responsive and mobile-friendly.
 
 = Can I bulk edit jewelry information? =
 
-Currently, jewelry information needs to be added individually to each product. Bulk editing features may be added in future versions.
+Yes. In Products > All Products, select products, choose Bulk actions > Edit, and update the Jewelry details section. Metal, purity, making charge type, and making charge value can be changed together. Blank fields keep existing values; enter 0 to remove a custom making charge. Only existing jewelry products are affected. Invalid jewelry updates are skipped per product and reported with product IDs; other WooCommerce bulk changes may still save.
+
+= Can I import and export jewelry details? =
+
+Yes. Use WooCommerce's built-in Products > Import / Export tools. Jewelry columns are included in exports and automatically mapped on import. For existing products, select the importer's update-existing-products option and identify products by ID or SKU.
+
+Supported columns: Jewelry enabled, Jewelry metal, Jewelry purity, Jewelry gross weight (g), Jewelry stone weight (g), Jewelry has stone, Jewelry stone type, Jewelry making charge type, and Jewelry making charge value. Stable machine headers such as jewelry_gross_weight are also accepted.
+
+Use yes/no or 1/0 for enabled and has stone. Use the configured metal key (for example gold), an exact configured purity (for example 22K), and fixed, percentage, or default for charge type. Weights are grams; use a dot as the decimal separator for jewelry numbers. Blank cells and omitted columns keep existing values. Enter 0 explicitly for zero weight or charge. New jewelry products require Jewelry enabled = yes, a valid metal and purity; omitted weights and charges default to zero with fixed charges. Setting enabled to no disables jewelry features while preserving stored details.
+
+Net weight is calculated automatically from gross minus stone weight. Invalid jewelry rows appear in WooCommerce's import failure log. Jewelry data belongs to the parent product; variation rows should leave jewelry columns blank. Certificates remain managed individually in the product editor and are not included in these CSV columns. Jewelry regular and sale prices are exported without making charges so reimporting does not duplicate charges.
 
 == Screenshots ==
 
@@ -122,6 +132,13 @@ Currently, jewelry information needs to be added individually to each product. B
    ![Screenshot of checkout page showing jewelry information.](assets/screenshot-6.png)
 
 == Changelog ==
+
+= 1.1.0 =
+* Added native bulk editing for jewelry metal, purity, and making charges with keep-existing defaults.
+* Added jewelry columns to WooCommerce product CSV import/export with automatic header mapping.
+* Shared validation across product editing, bulk updates, and CSV imports; invalid updates are reported per product or import row.
+* Recalculate net weight after validated catalog updates.
+* Export stored jewelry base prices to prevent duplicated making charges on reimport.
 
 
 = 1.0.2 =
@@ -164,6 +181,9 @@ Currently, jewelry information needs to be added individually to each product. B
 * Proper nonce verification and capability checks
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds bulk jewelry editing and CSV import/export. Existing product settings remain unchanged. Blank jewelry CSV cells preserve existing values; use explicit zero values when needed.
 
 = 1.0.2 =
 Fixes pricing and order totals, historical order details, and product validation. Existing custom charges remain unchanged; select "Use store default" explicitly to inherit default charges. Previously affected order totals are not changed automatically.
